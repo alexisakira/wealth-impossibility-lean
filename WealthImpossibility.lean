@@ -4,3 +4,5 @@ import WealthImpossibility.Pareto
 import WealthImpossibility.Coleman
 import WealthImpossibility.BRRA
 import WealthImpossibility.Corrigendum
+import WealthImpossibility.Existence
+import WealthImpossibility.Impossibility

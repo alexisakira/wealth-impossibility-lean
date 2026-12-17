@@ -92,18 +92,23 @@ open Model
 
 variable {M}
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 lemma up_lt_up {x y : ℝ} (hx : 0 < x) (hxy : x < y) : M.up y < M.up x :=
   M.up_anti hx (lt_trans hx hxy : 0 < y) hxy
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 lemma up_le_up {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) : M.up y ≤ M.up x :=
   M.up_anti.antitoneOn hx (lt_of_lt_of_le hx hxy : 0 < y) hxy
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 lemma lt_of_up_lt {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (h : M.up x < M.up y) : y < x :=
   (M.up_anti.lt_iff_gt hx hy).1 h
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 lemma le_of_up_le {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (h : M.up x ≤ M.up y) : y ≤ x :=
   (M.up_anti.le_iff_ge hx hy).1 h
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 lemma βR_pos : 0 < M.β * M.R := mul_pos M.β_pos M.R_pos
 
 /-- Measurability of the integrand. -/
@@ -114,6 +119,7 @@ lemma integrand_measurable {c : ℝ → Z → ℝ} (hc : ∀ z, Monotone (fun a 
 
 variable {c d : ℝ → Z → ℝ}
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 /-- Pointwise bounds on the integrand: `0 < u'(c(x, z')) ≤ u'(y') + K` when `x ≥ y' > 0`. -/
 lemma integrand_bound (hc : InC M c) {K : ℝ} (hK : ∀ a z, 0 < a → |M.up (c a z) - M.up a| ≤ K)
     {a t : ℝ} (hta : t ≤ a) (z : Z) :
@@ -138,6 +144,7 @@ lemma integrand_integrable (hc : InC M c) {a t : ℝ} (hta : t ≤ a) (z : Z) :
   rw [Real.norm_of_nonneg hq.1.le]
   exact hq.2
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 /-- `F` is nonnegative. -/
 lemma F_nonneg (hc : InC M c) {a t : ℝ} (hta : t ≤ a) (z : Z) : 0 ≤ M.F c z a t := by
   obtain ⟨K, hK⟩ := hc.bdd
@@ -275,6 +282,7 @@ theorem K_eq_of_root (hc : InC M c) (z : Z) {a t : ℝ} (ha : 0 < a) (ht : t ∈
     (hg : M.g c z a t = 0) : M.K c a z = t :=
   (exists_unique_root hc z ha).unique (K_spec hc z ha) ⟨ht, hg⟩
 
+omit [Countable Z] [MeasurableSingletonClass Z] in
 lemma K_of_nonpos (c : ℝ → Z → ℝ) (z : Z) {a : ℝ} (ha : a ≤ 0) : M.K c a z = a := by
   classical
   simp only [K]

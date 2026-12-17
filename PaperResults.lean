@@ -64,7 +64,7 @@ open WealthImpossibility.Coleman in
 open WealthImpossibility.Coleman in
 #paper "lem:contraction" K_contraction K_iterate_contraction
 open WealthImpossibility.Coleman in
-#paper "prop:politer (uniqueness of the fixed point)" K_fixedPoint_unique
+#paper "prop:politer (fixed point exists, is unique, and is the limit of policy iteration)" K_fixedPoint_unique exists_fixedPoint existsUnique_fixedPoint
 open WealthImpossibility.BRRA in
 #paper "lem:BRRA (1)" ratio_ge consRatio_of_limsup_lt_top
 open WealthImpossibility.BRRA in
@@ -77,3 +77,10 @@ open WealthImpossibility.Coleman in
 #paper "Corrigendum Proposition 5'" prop5'
 #paper "eq. (accumulate), (aub1), (aub2)" wealth_ar1_bound wealth_ar1_bound_of_R_lt_one ar1_of_budget rho_eq
 #paper "prop:IF (with Proposition 5')" prop_IF_bounded prop_IF_light prop_IF_heavy
+
+/-! Theorem `thm:impossible` -/
+#paper "thm:impossible, proof: (βR)^t u'(c_t) is a supermartingale" supermartingale_discounted
+#paper "thm:impossible, proof: martingale convergence theorem" ae_tendsto_of_nonneg_supermartingale
+#paper "thm:impossible, proof: βR > 1 ⇒ c_t → ∞ a.s." consumption_tendsto_atTop
+#paper "thm:impossible, proof: βR ≤ 1, and βR < 1 if R ≠ 1/β or under asmp:CW" impatience impatience_strict
+#paper "thm:impossible (1), (2)" fixedPoint_zero exists_ar1 impossible_light impossible_heavy
