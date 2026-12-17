@@ -1,2 +1,3 @@
 import WealthImpossibility.Tail
 import WealthImpossibility.TailBound
+import WealthImpossibility.Pareto

@@ -39,3 +39,19 @@ elab "#paper " label:str names:ident* : command => do
 #paper "thm:tailbound (i)" tailbound_bounded
 #paper "thm:tailbound (ii)" tailbound_light
 #paper "thm:tailbound (iii)" tailbound_heavy one_le_unifPolyDecayRate
+
+/-! Section 4: possibility result (heterogeneous discount factors) -/
+open WealthImpossibility.Pareto in
+#paper "eq. (wj0)" w0_eq_tsum
+open WealthImpossibility.Pareto in
+#paper "eq. (Wj) (mean over geometric ages)" meanW_eq_tsum
+open WealthImpossibility.Pareto in
+#paper "eq. (clear)" excess_eq clearing_eq
+open WealthImpossibility.Pareto in
+#paper "thm:Pareto: R̄ > 1 and existence of equilibrium" one_lt_Rbar f_tendsto_atTop exists_equilibrium
+open WealthImpossibility.Pareto in
+#paper "thm:Pareto (i): some β_j R > 1" distinct_discount
+open WealthImpossibility.Pareto in
+#paper "thm:Pareto (i): Pareto tail on the grid, eq. (zeta), α_j > 1" geometric_tail prob_wealth_ge pareto_on_grid alpha_eq one_lt_alpha
+open WealthImpossibility.Pareto in
+#paper "thm:Pareto (ii): equal β ⇒ R = 1/β, constant wealth" equal_discount
