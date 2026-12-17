@@ -1,7 +1,7 @@
 # Roadmap
 
-Sources: Stachurski and Toda (2019, JET 182, 1–24), "An impossibility theorem for wealth in
-heterogeneous-agent models with limited heterogeneity" (`thintail_05_JET.tex`), and the
+Sources: Stachurski and Toda (2019, JET 182, 1–24), "An Impossibility Theorem for Wealth in
+Heterogeneous-agent Models with Limited Heterogeneity" (`thintail_05_JET.tex`), and the
 corrigendum (2020, JET 105066, `impossibility_corrigendum2_JET.tex`).
 
 Labels below are the LaTeX labels in the paper. ✓ = formalized, with no `sorry` and only the

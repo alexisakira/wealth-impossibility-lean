@@ -1,8 +1,8 @@
-# Lean proofs for "An impossibility theorem for wealth in heterogeneous-agent models with limited heterogeneity"
+# Lean proofs for "An Impossibility Theorem for Wealth in Heterogeneous-agent Models with Limited Heterogeneity"
 
 Machine-checked proofs (Lean 4 + Mathlib) of the results in
 
-* Stachurski and Toda, "[An impossibility theorem for wealth in heterogeneous-agent models with limited heterogeneity](https://doi.org/10.1016/j.jet.2019.04.001)", *Journal of Economic Theory* 182 (2019) 1–24,
+* John Stachurski and Alexis Akira Toda, "[An Impossibility Theorem for Wealth in Heterogeneous-agent Models with Limited Heterogeneity](https://doi.org/10.1016/j.jet.2019.04.001)", *Journal of Economic Theory* 182 (2019) 1–24,
 * as corrected by the [corrigendum](https://doi.org/10.1016/j.jet.2020.105066), *Journal of Economic Theory* (2020) 105066.
 
 Where the corrigendum changes a result, the corrected version is formalized: Assumptions 2' and
