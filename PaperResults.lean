@@ -29,4 +29,13 @@ elab "#paper " label:str names:ident* : command => do
     shown := shown.push (toString n.getId)
   logInfo m!"OK  {label.getString}: {", ".intercalate shown.toList}"
 
-/-! Results will be listed here, in paper order. -/
+
+
+/-! Section 2: tail thickness via the moment generating function -/
+#paper "Remark after Definition 1 (Pareto lower bound ⇒ heavy tail)" mgfE_eq_top_of_pareto_lower_bound not_lightTailed_of_pareto_lower_bound
+#paper "lem:exptail" prob_gt_le_mgfE_mul_exp
+#paper "eq. (expdecay)" eventually_prob_gt_le_exp
+#paper "uniform exponential tail bound" prob_gt_le_unifMgf_mul_exp
+#paper "thm:tailbound (i)" tailbound_bounded
+#paper "thm:tailbound (ii)" tailbound_light
+#paper "thm:tailbound (iii)" tailbound_heavy one_le_unifPolyDecayRate

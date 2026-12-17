@@ -1,1 +1,2 @@
-import WealthImpossibility.Basic
+import WealthImpossibility.Tail
+import WealthImpossibility.TailBound
