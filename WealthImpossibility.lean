@@ -1,3 +1,6 @@
 import WealthImpossibility.Tail
 import WealthImpossibility.TailBound
 import WealthImpossibility.Pareto
+import WealthImpossibility.Coleman
+import WealthImpossibility.BRRA
+import WealthImpossibility.Corrigendum

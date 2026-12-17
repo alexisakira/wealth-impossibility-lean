@@ -55,3 +55,25 @@ open WealthImpossibility.Pareto in
 #paper "thm:Pareto (i): Pareto tail on the grid, eq. (zeta), α_j > 1" geometric_tail prob_wealth_ge pareto_on_grid alpha_eq one_lt_alpha
 open WealthImpossibility.Pareto in
 #paper "thm:Pareto (ii): equal β ⇒ R = 1/β, constant wealth" equal_discount
+
+/-! Section 3 and Appendix B, as corrected by the corrigendum -/
+open WealthImpossibility.Coleman in
+#paper "lem:selfmap (K well defined, Euler equation)" exists_unique_root K_spec K_eq_of_root K_euler
+open WealthImpossibility.Coleman in
+#paper "lem:selfmap (K maps 𝒞 to 𝒞: increasing, continuous, bounded distance)" K_mono K_continuousOn K_mem
+open WealthImpossibility.Coleman in
+#paper "lem:contraction" K_contraction K_iterate_contraction
+open WealthImpossibility.Coleman in
+#paper "prop:politer (uniqueness of the fixed point)" K_fixedPoint_unique
+open WealthImpossibility.BRRA in
+#paper "lem:BRRA (1)" ratio_ge consRatio_of_limsup_lt_top
+open WealthImpossibility.BRRA in
+#paper "lem:BRRA (2)" ratio_lt_of_tendsto_top exists_preimage not_consRatio_of_tendsto_top
+open WealthImpossibility.BRRA in
+#paper "scaling bound under Assumption 3' (step in Prop. 5')" up_le_rpow_mul
+open WealthImpossibility.Coleman in
+#paper "Corrigendum Lemma 1" K_preserves_lower_bound id_mem lemma1
+open WealthImpossibility.Coleman in
+#paper "Corrigendum Proposition 5'" prop5'
+#paper "eq. (accumulate), (aub1), (aub2)" wealth_ar1_bound wealth_ar1_bound_of_R_lt_one ar1_of_budget rho_eq
+#paper "prop:IF (with Proposition 5')" prop_IF_bounded prop_IF_light prop_IF_heavy
