@@ -65,6 +65,8 @@ open WealthImpossibility.Coleman in
 #paper "lem:contraction" K_contraction K_iterate_contraction
 open WealthImpossibility.Coleman in
 #paper "prop:politer (fixed point exists, is unique, and is the limit of policy iteration)" K_fixedPoint_unique exists_fixedPoint existsUnique_fixedPoint
+open WealthImpossibility.Coleman in
+#paper "prop:politer (the fixed point is the optimal policy: Euler, transversality, overtaking)" T_eq_K fixedPoint_optimal prop_politer
 open WealthImpossibility.BRRA in
 #paper "lem:BRRA (1)" ratio_ge consRatio_of_limsup_lt_top
 open WealthImpossibility.BRRA in

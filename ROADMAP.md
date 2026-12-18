@@ -51,6 +51,7 @@ formalized.
 | `lem:selfmap`: `Kc ∈ 𝒞` (increasing, continuous, bounded distance) | `K_mono`, `K_continuousOn`, `K_mem` | ✓ |
 | `lem:contraction` | `K_contraction`, `K_iterate_contraction` | ✓ |
 | `lem:metric` + `prop:politer`: fixed point exists, is unique, is the limit of policy iteration | `exists_fixedPoint`, `existsUnique_fixedPoint`, `K_fixedPoint_unique` | ✓ |
+| `prop:politer`: the fixed point is optimal (Euler equation, transversality, overtakes every feasible policy) | `T_eq_K`, `fixedPoint_optimal`, `prop_politer` (`Optimal.lean`) | ✓ |
 | `lem:BRRA` (1) | `ratio_ge`, `consRatio_of_limsup_lt_top` | ✓ |
 | `lem:BRRA` (2) | `ratio_lt_of_tendsto_top`, `exists_preimage`, `not_consRatio_of_tendsto_top` | ✓ |
 | Scaling bound under Assumption 3' | `up_le_rpow_mul` | ✓ |
@@ -68,9 +69,12 @@ Modeling choices.
   `y' = y(z', η')`, `η` i.i.d., is a special case.
 * Candidate policies are defined on all of `ℝ × Z`, increasing with `c(a, z) ≤ a` everywhere
   (`c(a, z) = a` for `a ≤ 0`); on `a > 0` they are as in the corrigendum's `𝒞`.
-* "The optimal consumption policy" means "the fixed point of `K` in `𝒞`" (Ma, Stachurski and
-  Toda 2020, Theorem 2.2, not formalized). Existence and uniqueness of that fixed point are
-  formalized.
+* "The optimal consumption policy" is the fixed point of `K` in `𝒞`. That it is optimal is
+  proved in `Optimal.lean` by embedding the model into the wealth-preference model of Ma and Toda
+  (arXiv:2509.12195, formalized in the dependency `WealthPreference`) with `v' = 0` and constant
+  `β`, `R`, where the time iteration operator equals `K`. This needs `Z` finite (as in
+  Assumption 2'), `β < 1` and `E_z y' < ∞` in addition to `βR < 1`; optimality is in the
+  overtaking sense, among policies whose expected `T`-period utilities are finite.
 * The continuity of `Kc`, needed for `K𝒞 ⊆ 𝒞`, is not discussed in the paper or the corrigendum;
   it is proved here.
 

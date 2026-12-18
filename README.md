@@ -12,7 +12,11 @@ Proposition 5 (`prop:PIH`) of the paper.
 All of Sections 2–4 and the appendices are formalized: the tail theorem `thm:tailbound`, the
 Coleman operator and policy iteration (`lem:selfmap`, `lem:contraction`, `prop:politer`),
 `lem:BRRA`, the corrigendum's Lemma 1 and Proposition 5', `prop:IF`, the impossibility theorem
-`thm:impossible`, and the Pareto example `thm:Pareto`. The modeling choices and what is taken as
+`thm:impossible`, and the Pareto example `thm:Pareto`. Optimality of the fixed point of the
+Coleman operator (Euler equation, transversality, overtaking) is proved for finite `Z` with
+`β < 1` and `E y' < ∞`, using the companion project
+[wealth-preference-lean](https://github.com/alexisakira/wealth-preference-lean), a dependency
+fetched by `lake`. The modeling choices and what is taken as
 a hypothesis are listed in `ROADMAP.md`.
 
 ## Folder structure
@@ -23,6 +27,7 @@ a hypothesis are listed in `ROADMAP.md`.
 | `WealthImpossibility/TailBound.lean` | Theorem `thm:tailbound` (i)–(iii) |
 | `WealthImpossibility/Coleman.lean` | Model (Assumptions 1, 2'), candidate policies `𝒞`, Coleman operator `K`; `lem:selfmap`, `lem:contraction`, uniqueness of the fixed point |
 | `WealthImpossibility/Existence.lean` | `prop:politer`: existence of the fixed point by policy iteration (includes the completeness argument of `lem:metric`) |
+| `WealthImpossibility/Optimal.lean` | `prop:politer`: the fixed point is the optimal policy, via the companion formalization [wealth-preference-lean](https://github.com/alexisakira/wealth-preference-lean) of Ma and Toda, "Wealth Preferences and the Upper Tail of Consumption" |
 | `WealthImpossibility/BRRA.lean` | `lem:BRRA` (1), (2), and the scaling bound `u'(λx) ≤ λ^{-γ} u'(x)` under Assumption 3' |
 | `WealthImpossibility/Corrigendum.lean` | Corrigendum Lemma 1 and Proposition 5'; the AR(1) bound (accumulate) and `prop:IF` |
 | `WealthImpossibility/Impossibility.lean` | `thm:impossible`: supermartingale argument for `βR ≤ 1`, and the tail conclusions |
@@ -59,8 +64,6 @@ lake env lean PaperResults.lean
 
 ## Not formalized here
 
-* That the fixed point of the Coleman operator is the optimal consumption policy (Ma, Stachurski
-  and Toda 2020, Theorem 2.2): "optimal policy" means "fixed point of `K` in `𝒞`".
 * Chamberlain and Wilson (2000, Theorem 4), used for the case `βR = 1` under Assumption
   `asmp:CW`: it enters as a hypothesis.
 * The general-equilibrium step "aggregate consumption cannot diverge" in `thm:impossible`: it

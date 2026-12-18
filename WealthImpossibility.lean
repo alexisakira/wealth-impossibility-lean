@@ -6,3 +6,4 @@ import WealthImpossibility.BRRA
 import WealthImpossibility.Corrigendum
 import WealthImpossibility.Existence
 import WealthImpossibility.Impossibility
+import WealthImpossibility.Optimal
