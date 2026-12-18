@@ -30,12 +30,6 @@ the three standard ones of Mathlib (`propext`, `Classical.choice`, `Quot.sound`)
 check on every push. `ROADMAP.md` lists the status of every result, the modeling choices, what is
 taken as a hypothesis, and the issues found in the source.
 
-`PaperResults.lean` lists every formalized result, in paper order, with the Lean
-theorems that prove it, and checks that none uses `sorry` (a missing proof) or an axiom beyond
-the three standard ones of Mathlib (`propext`, `Classical.choice`, `Quot.sound`). CI runs this
-check on every push. `ROADMAP.md` lists the status of every result, the modeling choices, what is
-taken as a hypothesis, and the issues found in the source.
-
 ## What Lean checks, and what it does not
 
 Lean checks that each proof is correct, given the Lean statement. It cannot check that the
@@ -56,7 +50,6 @@ assumption is spelled out in the Lean files, with comments that follow the paper
 | `WealthImpossibility/Impossibility.lean` | `thm:impossible`: supermartingale argument for `βR ≤ 1`, and the tail conclusions |
 | `WealthImpossibility/Pareto.lean` | `thm:Pareto`: existence of equilibrium, `R = 1/β` with equal discount factors, Pareto tails with `α_j > 1` |
 | `ROADMAP.md` | Status of every result, modeling choices, and issues found in the source |
-| `LICENSE` | Apache License 2.0 |
 | `PaperResults.lean` | Lists each result, in paper order, with the Lean theorems that prove it, and checks their axioms |
 | `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
 | `CITATION.cff` | How to cite (GitHub's "Cite this repository" button) |
