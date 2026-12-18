@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite the paper below."
+title: 'Lean proofs for "An Impossibility Theorem for Wealth in Heterogeneous-agent Models with Limited Heterogeneity"'
+type: software
+authors:
+  - family-names: Toda
+    given-names: "Alexis Akira"
+repository-code: "https://github.com/alexisakira/wealth-impossibility-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - economics
+preferred-citation:
+  type: article
+  title: "An Impossibility Theorem for Wealth in Heterogeneous-agent Models with Limited Heterogeneity"
+  authors:
+    - family-names: Stachurski
+      given-names: "John"
+    - family-names: Toda
+      given-names: "Alexis Akira"
+  journal: "Journal of Economic Theory"
+  year: 2019
+  doi: "10.1016/j.jet.2019.04.001"
+  volume: 182
+  start: 1
+  end: 24
+references:
+  - type: article
+    title: "Corrigendum to \"An Impossibility Theorem for Wealth in Heterogeneous-agent Models with Limited Heterogeneity\""
+    authors:
+      - family-names: Stachurski
+        given-names: "John"
+      - family-names: Toda
+        given-names: "Alexis Akira"
+    journal: "Journal of Economic Theory"
+    year: 2020
+    doi: "10.1016/j.jet.2020.105066"
+    volume: 188
+    start: 105066
