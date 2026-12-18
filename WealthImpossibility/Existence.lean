@@ -1,11 +1,11 @@
 import WealthImpossibility.Coleman
 
 /-!
-# Proposition `prop:politer`: existence of the fixed point by policy function iteration
+# Proposition 4: existence of the fixed point by policy function iteration
 
 If `βR < 1`, iterating `K` from `c₀(a, z) = a` converges: `u'(Kⁿc₀) → u'(c)` uniformly, and `c`
 is a fixed point of `K` in `𝒞`. Together with `K_fixedPoint_unique` this gives a unique fixed
-point. The completeness argument of Lemma `lem:metric` is carried out inline: the pointwise limit
+point. The completeness argument of Lemma 12 is carried out inline: the pointwise limit
 `L` of `u'(Kⁿc₀)` is turned back into a policy by solving `u'(c(a, z)) = L(a, z)` with
 `c(a, z) ∈ (0, a]`, and `c` is shown to be increasing, continuous (as `L` is a uniform limit of
 continuous functions) and at bounded distance from `u'`.
@@ -29,7 +29,7 @@ lemma exists_up_eq {a L : ℝ} (ha : 0 < a) (hL : M.up a ≤ L) : ∃ x ∈ Ioc 
     (M.up_cont.mono fun t ht => lt_of_lt_of_le hε0 ht.1) ⟨hL, hεL⟩
   exact ⟨x, ⟨lt_of_lt_of_le hε0 hx.1, hx.2⟩, hxL⟩
 
-/-- **Proposition `prop:politer`.** If `βR < 1`, `K` has a fixed point `c ∈ 𝒞`, and
+/-- **Proposition 4.** If `βR < 1`, `K` has a fixed point `c ∈ 𝒞`, and
 `u'(Kⁿc₀) → u'(c)` uniformly on `a > 0` for `c₀(a, z) = a`. -/
 theorem exists_fixedPoint (hβR : M.β * M.R < 1) :
     ∃ c, InC M c ∧ M.K c = c ∧ ∃ C, ∀ n : ℕ, ∀ a z, 0 < a →
@@ -195,7 +195,7 @@ theorem exists_fixedPoint (hβR : M.β * M.R < 1) :
       · exact absurd heq (up_lt_up hcp.1.1 h).ne
   exact ⟨c, hc, hfix, δ₀ / (1 - r), hconv⟩
 
-/-- **Proposition `prop:politer`** (existence and uniqueness). -/
+/-- **Proposition 4** (existence and uniqueness). -/
 theorem existsUnique_fixedPoint (hβR : M.β * M.R < 1) :
     ∃ c, InC M c ∧ M.K c = c ∧ ∀ d, InC M d → M.K d = d → ∀ a z, 0 < a → d a z = c a z := by
   obtain ⟨c, hc, hfix, -⟩ := exists_fixedPoint hβR

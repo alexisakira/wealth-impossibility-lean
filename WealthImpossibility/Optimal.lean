@@ -7,7 +7,7 @@ import WealthPreference
 In `Coleman.lean` "the optimal consumption policy" was taken to mean "the fixed point of `K` in
 `𝒞`" (Ma, Stachurski and Toda 2020, Theorem 2.2). Here we prove it, using the companion
 formalization of Ma and Toda, "Wealth Preferences and the Upper Tail of Consumption"
-(arXiv:2509.12195; Lean package `WealthPreference`), whose Theorem `thm:existence` (iii) shows
+(arXiv:2509.12195; Lean package `WealthPreference`), whose Theorem 1(iii) shows
 that the fixed point of the time iteration operator satisfies the Euler equation and the
 transversality condition and overtakes every feasible policy.
 
@@ -17,7 +17,7 @@ of this paper is the special case of the wealth-preference model with no wealth 
 `(Ẑ, Ŷ)` given by `Q z`: `toWP` builds that model. Its candidate set `𝒞` is the same, and its
 operator `T` coincides with `K` (`T_eq_K`), so a fixed point of `K` is a fixed point of `T`.
 
-**Assumptions.** Assumption `asmp:Euler` of the wealth-preference paper becomes, here,
+**Assumptions.** Assumption 2 of the wealth-preference paper becomes, here,
 * (i): `βR < 1` and `E_z u'(Ŷ) < ∞` (already part of the model);
 * (ii): `β < 1` and `E_z Ŷ < ∞`.
 Condition (ii) is used only for the transversality condition; Remark 1 of the wealth-preference
@@ -95,7 +95,7 @@ omit [Fintype Z] [DecidableEq Z] [MeasurableSingletonClass Z] in
 lemma inC_toWP {c : ℝ → Z → ℝ} (hc : InC M c) : WealthPreference.InC M.toWP c :=
   ⟨hc.mono, hc.pos, hc.le, hc.cont, hc.bdd⟩
 
-/-- **Assumption `asmp:Euler` (i)** for the embedded model: `βR < 1` (with `Z` nonempty). -/
+/-- **Assumption 2(i)** for the embedded model: `βR < 1` (with `Z` nonempty). -/
 lemma asm2i_toWP [Nonempty Z] (hβR : M.β * M.R < 1) : WealthPreference.Asm2i M.toWP where
   int_βR z := by
     rw [toWP_Q]
@@ -115,7 +115,7 @@ lemma asm2i_toWP [Nonempty Z] (hβR : M.β * M.R < 1) : WealthPreference.Asm2i M
     rw [(WealthPreference.exmp_const_beta_R M.β_pos.le M.R_pos toWP_βR 0).2.1]
     exact ENNReal.ofReal_lt_one.2 hβR
 
-/-- **Assumption `asmp:Euler` (ii)** for the embedded model: `β < 1` and `E_z Ŷ < ∞`. -/
+/-- **Assumption 2(ii)** for the embedded model: `β < 1` and `E_z Ŷ < ∞`. -/
 lemma asm2ii_toWP [Nonempty Z] (hβ : M.β < 1)
     (hy : ∀ z, Integrable (fun q : Z × ℝ => q.2) (M.Q z)) : WealthPreference.Asm2ii M.toWP where
   int_β z := by
@@ -171,7 +171,7 @@ theorem fixedPoint_optimal [Nonempty Z] (hβ : M.β < 1) (hβR : M.β * M.R < 1)
   exact WealthPreference.thm_existence_iii (M := M.toWP) hu (fun _ _ => hasDerivAt_const _ _)
     (asm2i_toWP hβR) (asm2ii_toWP hβ hy) (inC_toWP hc) hfixT
 
-/-- **Existence of the optimal policy** (Proposition `prop:politer`, optimality included): under
+/-- **Existence of the optimal policy** (Proposition 4, optimality included): under
 the same assumptions, `K` has a unique fixed point in `𝒞`, and it is optimal. -/
 theorem prop_politer [Nonempty Z] (hβ : M.β < 1) (hβR : M.β * M.R < 1)
     (hy : ∀ z, Integrable (fun q : Z × ℝ => q.2) (M.Q z)) {u : ℝ → ℝ}

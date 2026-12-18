@@ -3,11 +3,11 @@ import WealthImpossibility.BRRA
 import WealthImpossibility.TailBound
 
 /-!
-# The corrigendum: Lemma 1, Proposition 5', and the corrected Proposition `prop:IF`
+# The corrigendum: Lemma 1, Proposition 5', and the corrected Proposition 6
 
 * `K_preserves_lower_bound`: the invariance step `K𝒞₀ ⊆ 𝒞₀` in the proof of Lemma 1.
 * `lemma1`: **Lemma 1 of the corrigendum.** If `βR < 1`, `m ∈ (0, 1)` and
-  `u'(a) ≥ βR u'(R(1-m)a)` for all `a > 0` (eq. (suff_cond1)), then the optimal policy `c`
+  `u'(a) ≥ βR u'(R(1-m)a)` for all `a > 0` (eq. (3) of the corrigendum), then the optimal policy `c`
   (a fixed point of `K` in `𝒞`) satisfies `c(a, z) ≥ m a`.
   The proof follows the corrigendum: `𝒞₀ = {c ∈ 𝒞 | c ≥ ma}` is invariant under `K`, the iterates
   `Kⁿc₀` of `c₀(a, z) = a` stay in `𝒞₀`, and they converge to `c` (here: in the metric
@@ -16,8 +16,8 @@ import WealthImpossibility.TailBound
   and `1 ≤ R < 1/β`, the optimal policy satisfies `c(a, z) ≥ m a` with
   `m = 1 - β^{1/γ} R^{1/γ - 1} > 1 - 1/R ≥ 0`.
 * `wealth_ar1_bound`, `prop_IF_bounded`, `prop_IF_light`, `prop_IF_heavy`: the AR(1) upper bound
-  `a_{t+1} ≤ ρ a_t + y_{t+1}` (eq. (accumulate)) with `ρ = R(1-m) = (βR)^{1/γ}`, and the tail
-  conclusions of Proposition `prop:IF`, via Theorem `thm:tailbound` with `φ(x) = ρ x`.
+  `a_{t+1} ≤ ρ a_t + y_{t+1}` (eq. (1)) with `ρ = R(1-m) = (βR)^{1/γ}`, and the tail
+  conclusions of Proposition 6, via Theorem 3 with `φ(x) = ρ x`.
   The case `R < 1` (`ρ = R`) needs only `c ≥ 0`: `wealth_ar1_bound_of_R_lt_one`.
 -/
 
@@ -128,7 +128,7 @@ theorem prop5' {upd : ℝ → ℝ} (hder : ∀ x, 0 < x → HasDerivAt M.up (upd
   refine ⟨⟨hmR, hm1, hR'⟩, ?_⟩
   have hm0 : 0 < m := lt_of_le_of_lt hR' hmR
   have hRm : M.R * (1 - m) = l := by simp only [m]; field_simp; ring
-  -- Condition (suff_cond1): `βR u'((βR)^{1/γ} a) ≤ u'(a)`.
+  -- Condition (3) of the corrigendum: `βR u'((βR)^{1/γ} a) ≤ u'(a)`.
   have hcond : ∀ a, 0 < a → M.β * M.R * M.up (M.R * (1 - m) * a) ≤ M.up a := by
     intro a ha
     rw [hRm]
@@ -145,7 +145,7 @@ end WealthImpossibility.Coleman
 
 namespace WealthImpossibility
 
-/-- **Eq. (accumulate).** If `a_{t+1} = R(a_t - c_t) + y_{t+1}` and `c_t ≥ m a_t`, then
+/-- **Eq. (1).** If `a_{t+1} = R(a_t - c_t) + y_{t+1}` and `c_t ≥ m a_t`, then
 `a_{t+1} ≤ R(1-m) a_t + y_{t+1}`. -/
 theorem wealth_ar1_bound {R m a c y' a' : ℝ} (hR : 0 ≤ R) (hbudget : a' = R * (a - c) + y')
     (hc : m * a ≤ c) : a' ≤ R * (1 - m) * a + y' := by
@@ -153,7 +153,7 @@ theorem wealth_ar1_bound {R m a c y' a' : ℝ} (hR : 0 ≤ R) (hbudget : a' = R 
   have := mul_le_mul_of_nonneg_left hc hR
   nlinarith
 
-/-- **Eq. (aub1).** If `c_t ≥ 0`, then `a_{t+1} ≤ R a_t + y_{t+1}` (the case `R < 1`). -/
+/-- **Eq. (14).** If `c_t ≥ 0`, then `a_{t+1} ≤ R a_t + y_{t+1}` (the case `R < 1`). -/
 theorem wealth_ar1_bound_of_R_lt_one {R a c y' a' : ℝ} (hR : 0 ≤ R)
     (hbudget : a' = R * (a - c) + y') (hc : 0 ≤ c) : a' ≤ R * a + y' := by
   rw [hbudget]
@@ -166,10 +166,10 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {A Y C : ℕ → Ω → ℝ} {a₀ ρ R m : ℝ}
 
 omit [MeasurableSpace Ω] in
-/-- Hypotheses of Proposition `prop:IF` in the form used below: wealth `A_t ≥ 0` with
+/-- Hypotheses of Proposition 6 in the form used below: wealth `A_t ≥ 0` with
 `A_0 = a₀`, income `Y_t ≥ 0`, consumption `C_t`, the budget constraint
 `A_{t+1} = R(A_t - C_t) + Y_{t+1}` (eq. (IFbudget)) and `C_t ≥ m A_t`, with `ρ = R(1-m) ∈ [0, 1)`.
-Then `A_{t+1} ≤ ρ A_t + Y_{t+1}`, which is eq. (ub1) with `φ(x) = ρx`. -/
+Then `A_{t+1} ≤ ρ A_t + Y_{t+1}`, which is eq. (6) with `φ(x) = ρx`. -/
 theorem ar1_of_budget (hR : 0 ≤ R)
     (hbudget : ∀ t ω, A (t + 1) ω = R * (A t ω - C t ω) + Y (t + 1) ω)
     (hcm : ∀ t ω, m * A t ω ≤ C t ω) :
@@ -185,14 +185,14 @@ lemma linear_hyps (hρ0 : 0 ≤ ρ) :
   exact mul_le_mul_of_nonneg_right hρ'.le hx
 
 omit [MeasurableSpace Ω] in
-/-- **Proposition `prop:IF`, bounded income.** -/
+/-- **Proposition 6, bounded income.** -/
 theorem prop_IF_bounded (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hA0 : ∀ ω, A 0 ω = a₀) (hA : ∀ t ω, 0 ≤ A t ω)
     (hrec : ∀ t ω, A (t + 1) ω ≤ ρ * A t ω + Y (t + 1) ω)
     (hYb : ∃ B, ∀ t ω, Y (t + 1) ω ≤ B) : ∃ B', ∀ t ω, A (t + 1) ω ≤ B' := by
   obtain ⟨h0, hb, hs⟩ := linear_hyps hρ0
   exact tailbound_bounded (φ := fun x => ρ * x) h0 hb hρ1 hs hA0 hA hrec hYb
 
-/-- **Proposition `prop:IF` (1).** If income is uniformly light-tailed, so is wealth, with
+/-- **Proposition 6(1).** If income is uniformly light-tailed, so is wealth, with
 exponential decay rate at least `(1-ρ)` times that of income. -/
 theorem prop_IF_light [IsProbabilityMeasure μ] (hAm : ∀ t, Measurable (A t))
     (hYm : ∀ t, Measurable (Y t)) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hA0 : ∀ ω, A 0 ω = a₀)
@@ -204,7 +204,7 @@ theorem prop_IF_light [IsProbabilityMeasure μ] (hAm : ∀ t, Measurable (A t))
   obtain ⟨h0, hb, hs⟩ := linear_hyps hρ0
   exact tailbound_light (φ := fun x => ρ * x) hAm hYm h0 hb hρ1 hs hA0 hA hrec hY
 
-/-- **Proposition `prop:IF` (2).** If `sup_t E[y_t] < ∞`, the polynomial decay rate of wealth is
+/-- **Proposition 6(2).** If `sup_t E[y_t] < ∞`, the polynomial decay rate of wealth is
 at least that of income. -/
 theorem prop_IF_heavy [IsProbabilityMeasure μ] (hAm : ∀ t, Measurable (A t))
     (hYm : ∀ t, Measurable (Y t)) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (ha₀ : 0 ≤ a₀)
@@ -217,7 +217,7 @@ theorem prop_IF_heavy [IsProbabilityMeasure μ] (hAm : ∀ t, Measurable (A t))
 
 end PropIF
 
-/-- The coefficient of Proposition `prop:IF` for `R ≥ 1` under Proposition 5':
+/-- The coefficient of Proposition 6 for `R ≥ 1` under Proposition 5':
 `ρ = R(1-m) = (βR)^{1/γ} ∈ (0, 1)`. -/
 theorem rho_eq {β R γ : ℝ} (hβ : 0 < β) (hR : 0 < R) (hγ : 0 < γ) (hβR : β * R < 1) :
     R * (1 - (1 - (β * R) ^ γ⁻¹ / R)) = (β * R) ^ γ⁻¹ ∧

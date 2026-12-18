@@ -1,7 +1,7 @@
 import WealthImpossibility.Tail
 
 /-!
-# Theorem `thm:tailbound`: processes with an AR(1)-type upper bound inherit the tails of shocks
+# Theorem 3: processes with an AR(1)-type upper bound inherit the tails of shocks
 
 Setting: `φ : ℝ → ℝ` (only its values on `[0, ∞)` matter), with
 * `φ ≥ 0` on `[0, ∞)` (the paper has `φ : ℝ₊ → ℝ₊`),
@@ -9,14 +9,14 @@ Setting: `φ : ℝ → ℝ` (only its values on `[0, ∞)` matter), with
 * (ii) `limsup_{x→∞} φ(x)/x ≤ ρ < 1`, stated as: for every `ρ' > ρ`, eventually `φ(x) ≤ ρ' x`.
 
 A nonnegative process `X_0 = X₀ (constant), X_1, X_2, …` and nonnegative shocks `Y_1, Y_2, …`
-satisfy `X_t ≤ φ(X_{t-1}) + Y_t` (eq. (ub1)). In Lean the families `{X_t}_{t≥1}` and
+satisfy `X_t ≤ φ(X_{t-1}) + Y_t` (eq. (6)). In Lean the families `{X_t}_{t≥1}` and
 `{Y_t}_{t≥1}` are `fun t => X (t+1)` and `fun t => Y (t+1)`.
 
 Proof differences from the paper:
-* Part (ii): instead of iterating (ub2) and Hölder's inequality, we use convexity of `exp`
+* Part (2): instead of iterating (A.1) and Hölder's inequality, we use convexity of `exp`
   in one step, `e^{σX_{t+1}} ≤ ρ' e^{σX_t} + (1-ρ') e^{s(Y_{t+1}+M)}` with `σ = (1-ρ')s`,
   and induction. The bound obtained is the same: `E[e^{σX_t}] ≤ max(e^{σX₀}, e^{sM} f(s))`.
-* Part (iii): Minkowski's inequality is applied to `X_{t+1} ≤ ρ'X_t + (Y_{t+1} + M)`, as in the
+* Part (3): Minkowski's inequality is applied to `X_{t+1} ≤ ρ'X_t + (Y_{t+1} + M)`, as in the
   paper; the hypothesis that `{Y_t}` is heavy-tailed is not needed.
 -/
 
@@ -65,7 +65,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {φ : ℝ → ℝ} {ρ : ℝ} {X Y : ℕ → Ω → ℝ} {X₀ : ℝ}
 
 omit [MeasurableSpace Ω] in
-/-- **Theorem `thm:tailbound` (i).** If the shocks are bounded (compact support in `[0, ∞)`),
+/-- **Theorem 3(1).** If the shocks are bounded (compact support in `[0, ∞)`),
 so is the process. -/
 theorem tailbound_bounded (hφ0 : ∀ x, 0 ≤ x → 0 ≤ φ x)
     (hφb : ∀ b, ∃ M, ∀ x ∈ Icc 0 b, φ x ≤ M) (hρ1 : ρ < 1)
@@ -98,7 +98,7 @@ theorem tailbound_bounded (hφ0 : ∀ x, 0 ≤ x → 0 ≤ φ x)
       nlinarith
   exact ⟨C, fun t ω => key (t + 1) ω⟩
 
-/-- The moment generating function bound behind Theorem `thm:tailbound` (ii): if
+/-- The moment generating function bound behind Theorem 3(2): if
 `sup_t E[e^{sY_t}] < ∞`, `s ≥ 0`, and `ρ < ρ' < 1`, then `sup_t E[e^{(1-ρ')sX_t}] < ∞`. -/
 theorem tailbound_unifMgf_lt_top [IsProbabilityMeasure μ]
     (hXm : ∀ t, Measurable (X t)) (hYm : ∀ t, Measurable (Y t))
@@ -173,7 +173,7 @@ theorem tailbound_unifMgf_lt_top [IsProbabilityMeasure μ]
             exact le_iSup (fun t => mgfE μ (Y (t + 1)) s) t
   exact lt_of_le_of_lt (iSup_le fun t => hbound (t + 1)) hCfin
 
-/-- **Theorem `thm:tailbound` (ii).** If `{Y_t}` is uniformly light-tailed with exponential decay
+/-- **Theorem 3(2).** If `{Y_t}` is uniformly light-tailed with exponential decay
 rate `λ`, then `{X_t}` is uniformly light-tailed with exponential decay rate `λ' ≥ (1-ρ)λ`. -/
 theorem tailbound_light [IsProbabilityMeasure μ]
     (hXm : ∀ t, Measurable (X t)) (hYm : ∀ t, Measurable (Y t))
@@ -220,7 +220,7 @@ theorem posMoment_eq_eLpNorm' {f : Ω → ℝ} (hf : ∀ ω, 0 ≤ f ω) {q : �
   funext ω
   rw [max_eq_left (hf ω), Real.enorm_of_nonneg (hf ω), ENNReal.ofReal_rpow_of_nonneg (hf ω) hq.le]
 
-/-- The moment bound behind Theorem `thm:tailbound` (iii): for `s ≥ 1`, if
+/-- The moment bound behind Theorem 3(3): for `s ≥ 1`, if
 `sup_t E[Y_t^s] < ∞`, then `sup_t E[X_t^s] < ∞` (Minkowski's inequality). -/
 theorem tailbound_unifPosMoment_lt_top [IsProbabilityMeasure μ]
     (hXm : ∀ t, Measurable (X t)) (hYm : ∀ t, Measurable (Y t))
@@ -292,7 +292,7 @@ theorem tailbound_unifPosMoment_lt_top [IsProbabilityMeasure μ]
   rw [posMoment_eq_eLpNorm' (hX _) hs0]
   exact ENNReal.rpow_le_rpow (hbound (t + 1)) hs0.le
 
-/-- **Theorem `thm:tailbound` (iii).** If `sup_t E[Y_t] < ∞`, the polynomial decay rate of
+/-- **Theorem 3(3).** If `sup_t E[Y_t] < ∞`, the polynomial decay rate of
 `{X_t}` is at least that of `{Y_t}`: `α' ≥ α`. (The paper also assumes `{Y_t}` heavy-tailed;
 this is not needed.) -/
 theorem tailbound_heavy [IsProbabilityMeasure μ]

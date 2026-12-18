@@ -21,15 +21,15 @@ continuous on `a > 0`, `c(a, z) ≤ a`, and `sup_{a > 0, z} |u'(c(a, z)) - u'(a)
 defines `c` only on `a > 0`; we ask `c` to be increasing with `c(a, z) ≤ a` on all of `ℝ`, which any
 `c` in the paper's `𝒞` satisfies after setting `c(a, z) = a` for `a ≤ 0`.)
 
-**Coleman operator** (eq. (coleman)): for `a > 0`, `(Kc)(a, z)` is the unique `t ∈ (0, a]` with
+**Coleman operator** (eq. (A.5)): for `a > 0`, `(Kc)(a, z)` is the unique `t ∈ (0, a]` with
 `u'(t) = max {βR E[u'(c(R(a - t) + y', z')) | z], u'(a)}`; for `a ≤ 0` we set `(Kc)(a, z) = a`.
 
 Results:
-* `exists_unique_root`, `K_spec`, `K_eq_of_root`: `K` is well defined (Lemma `lem:selfmap`,
+* `exists_unique_root`, `K_spec`, `K_eq_of_root`: `K` is well defined (Lemma 13,
   first part, using continuity of the candidate policy and the intermediate value theorem).
-* `K_mem`: `K` maps `𝒞` into `𝒞` (Lemma `lem:selfmap`; continuity of `Kc` is proved here, it is
+* `K_mem`: `K` maps `𝒞` into `𝒞` (Lemma 13; continuity of `Kc` is proved here, it is
   not discussed in the paper).
-* `K_contraction`: `sup |u'∘Kc - u'∘Kd| ≤ βR sup |u'∘c - u'∘d|` (Lemma `lem:contraction`).
+* `K_contraction`: `sup |u'∘Kc - u'∘Kd| ≤ βR sup |u'∘c - u'∘d|` (Lemma 14).
 * `K_fixedPoint_unique`: `K` has at most one fixed point in `𝒞` when `βR < 1`.
 * `lemma1`: **Lemma 1 of the corrigendum.** If `βR < 1`, `m ∈ (0, 1)` and
   `u'(a) ≥ βR u'(R(1-m)a)` for all `a > 0`, then every fixed point `c` of `K` in `𝒞` satisfies
@@ -233,7 +233,7 @@ lemma g_continuousOn (hc : InC M c) (z : Z) (a : ℝ) :
     (continuous_max.comp_continuousOn (ContinuousOn.prodMk ?_ continuousOn_const))
   exact continuousOn_const.mul ((F_continuousOn_t hc z a).mono fun t ht => ht.2)
 
-/-- **Lemma `lem:selfmap`, first part.** For `a > 0` the equation `g(a, t) = 0` has exactly one
+/-- **Lemma 13, first part.** For `a > 0` the equation `g(a, t) = 0` has exactly one
 root `t ∈ (0, a]`. -/
 theorem exists_unique_root (hc : InC M c) (z : Z) {a : ℝ} (ha : 0 < a) :
     ∃! t, t ∈ Ioc 0 a ∧ M.g c z a t = 0 := by
@@ -264,7 +264,7 @@ namespace Model
 
 variable (M) in
 open Classical in
-/-- **The Coleman operator** (eq. (coleman)). -/
+/-- **The Coleman operator** (eq. (A.5)). -/
 noncomputable def K (c : ℝ → Z → ℝ) (a : ℝ) (z : Z) : ℝ :=
   if h : 0 < a ∧ ∃ t, t ∈ Ioc 0 a ∧ M.g c z a t = 0 then Classical.choose h.2 else a
 
@@ -304,7 +304,7 @@ theorem K_euler_interior (hc : InC M c) (z : Z) {a : ℝ} (ha : 0 < a) (hlt : M.
   rw [h] at hup ⊢
   exact max_eq_left (le_of_lt (lt_max_iff.1 hup |>.resolve_right (lt_irrefl _)))
 
-/-- `Kc` is increasing in `a` (Lemma `lem:selfmap`). -/
+/-- `Kc` is increasing in `a` (Lemma 13). -/
 theorem K_mono (hc : InC M c) (z : Z) : Monotone (fun a => M.K c a z) := by
   intro a₁ a₂ h
   simp only
@@ -394,7 +394,7 @@ theorem K_continuousOn (hc : InC M c) (z : Z) : ContinuousOn (fun a => M.K c a z
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
 
-/-- **Lemma `lem:selfmap`.** `K` maps `𝒞` into `𝒞`. -/
+/-- **Lemma 13.** `K` maps `𝒞` into `𝒞`. -/
 theorem K_mem (hc : InC M c) : InC M (M.K c) := by
   obtain ⟨B, hB⟩ := M.up_y_bdd
   obtain ⟨K, hK⟩ := hc.bdd
@@ -416,7 +416,7 @@ theorem K_mem (hc : InC M c) : InC M (M.K c) := by
       have := mul_le_mul_of_nonneg_left hF (βR_pos (M := M)).le
       linarith [M.up_pos a ha]
 
-/-- **Lemma `lem:contraction`.** If `|u'(c) - u'(d)| ≤ δ` on `a > 0`, then
+/-- **Lemma 14.** If `|u'(c) - u'(d)| ≤ δ` on `a > 0`, then
 `|u'(Kc) - u'(Kd)| ≤ βR δ` on `a > 0`. -/
 theorem K_contraction (hc : InC M c) (hd : InC M d) {δ : ℝ} (hδ : 0 ≤ δ)
     (h : ∀ a z, 0 < a → |M.up (c a z) - M.up (d a z)| ≤ δ) :

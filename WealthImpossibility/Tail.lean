@@ -8,14 +8,14 @@ function with values in `[0, ∞]`, `M_X(s) = E[e^{sX}]` (`mgfE`), and the momen
 part `E[X₊^s]` (`posMoment`, with the convention `0⁰ = 1` of `Real.rpow`).
 
 * `LightTailed`: `M_X(s) < ∞` for some `s > 0` (Definition 1).
-* `expDecayRate`: `λ = sup {s ≥ 0 | M_X(s) < ∞}`, eq. (abscissa).
+* `expDecayRate`: `λ = sup {s ≥ 0 | M_X(s) < ∞}`, eq. (3).
 * `polyDecayRate`: `α = sup {s ≥ 0 | E[X₊^s] < ∞}`, eq. (Pareto).
 * Uniform versions for a family `(X_t)_{t ∈ 𝒯}`, with `sup_t` in front of the expectation.
 
 Results:
 * `not_lightTailed_of_pareto_lower_bound`: the remark after Definition 1.
-* `prob_gt_le_mgfE_mul_exp`: Lemma `lem:exptail`.
-* `eventually_prob_gt_le_exp`: eq. (expdecay), in the form "for every `s' < λ`,
+* `prob_gt_le_mgfE_mul_exp`: Lemma 2.
+* `eventually_prob_gt_le_exp`: eq. (4), in the form "for every `s' < λ`,
   eventually `P(X > x) ≤ e^{-s'x}`", which is `limsup (1/x) log P(X > x) ≤ -λ`.
 * `prob_gt_le_unifMgf_mul_exp`: the uniform exponential bound for uniformly light tails.
 -/
@@ -88,7 +88,7 @@ theorem exp_mul_prob_gt_le_mgfE (μ : Measure Ω) {X : Ω → ℝ} (hX : Measura
           (exp_le_exp.2 (mul_le_mul_of_nonneg_left (le_of_lt hω) hs))
     _ ≤ mgfE μ X s := mul_meas_ge_le_lintegral₀ hmeas _
 
-/-- **Lemma `lem:exptail`.** `P(X > x) ≤ M_X(s) e^{-sx}` for all `x` and all `s ≥ 0`. -/
+/-- **Lemma 2.** `P(X > x) ≤ M_X(s) e^{-sx}` for all `x` and all `s ≥ 0`. -/
 theorem prob_gt_le_mgfE_mul_exp (μ : Measure Ω) {X : Ω → ℝ} (hX : Measurable X) {s : ℝ}
     (hs : 0 ≤ s) (x : ℝ) :
     μ {ω | x < X ω} ≤ mgfE μ X s * ENNReal.ofReal (exp (-(s * x))) := by
@@ -148,7 +148,7 @@ theorem exists_mgfE_lt_top_of_lt_expDecayRate (μ : Measure Ω) (X : Ω → ℝ)
   replace hle := not_lt.1 hle
   exact absurd (ENNReal.ofReal_le_ofReal hle) (not_le.2 hs)
 
-/-- **Eq. (expdecay).** For every `s' < λ` and all large `x`, `P(X > x) ≤ e^{-s'x}`.
+/-- **Eq. (4).** For every `s' < λ` and all large `x`, `P(X > x) ≤ e^{-s'x}`.
 Equivalently, `limsup_{x→∞} (1/x) log P(X > x) ≤ -λ`. -/
 theorem eventually_prob_gt_le_exp (μ : Measure Ω) [IsProbabilityMeasure μ] {X : Ω → ℝ}
     (hX : Measurable X) {s' : ℝ} (hs' : ENNReal.ofReal s' < expDecayRate μ X) :

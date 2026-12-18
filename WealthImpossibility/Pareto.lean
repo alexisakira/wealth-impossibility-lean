@@ -1,19 +1,19 @@
 import Mathlib
 
 /-!
-# Theorem `thm:Pareto`: heterogeneous discount factors generate Pareto tails (Section 4)
+# Theorem 9: heterogeneous discount factors generate Pareto tails (Section 4)
 
 Agent types `j ∈ ι` (a nonempty finite type) with population shares `π_j > 0` (`share`), birth/death
 probability `p_j ∈ (0,1)`, endowment `y_j > 0`, discount factor `β_j ∈ (0,1)` and relative risk
 aversion `γ_j > 0`. Given the gross risk-free rate `R`:
 
 * effective rate `R̃_j = R/(1-p_j)` and wealth growth factor `G_j = (β_j R)^{1/γ_j}`
-  (eq. (wdynamics); the CRRA consumption rule is taken from the literature, not derived);
-* initial wealth `w_{j0} = Σ_t R̃_j^{-t} y_j = R̃_j y_j/(R̃_j - 1)` (eq. (wj0)), `w0_eq_tsum`;
+  (eq. (A.14); the CRRA consumption rule is taken from the literature, not derived);
+* initial wealth `w_{j0} = Σ_t R̃_j^{-t} y_j = R̃_j y_j/(R̃_j - 1)` (eq. (A.16)), `w0_eq_tsum`;
 * average wealth `W_j = p_j w_{j0}/(1 - (1-p_j)G_j)` (eq. (Wj)), derived here as the mean of
   `G_j^n w_{j0}` over the geometric age distribution `P(age = n) = p_j(1-p_j)^n`
-  (`meanW_eq_tsum`), instead of from the accounting identity (account);
-* excess demand `f(R) = Σ_j π_j (W_j - w_{j0})` (eq. (clear)), `excess_eq`.
+  (`meanW_eq_tsum`), instead of from the accounting identity (A.15);
+* excess demand `f(R) = Σ_j π_j (W_j - w_{j0})` (eq. (A.18)), `excess_eq`.
 
 An equilibrium rate is a root of `f` in the domain where these formulas are valid:
 `R > 0`, `R̃_j > 1` and `(1-p_j)G_j < 1` for all `j` (`Valid`). The paper looks for roots in
@@ -26,7 +26,7 @@ Results:
   (and some `β_k R < 1`);
 * `geometric_tail`, `pareto_on_grid`, `one_lt_alpha`: the Pareto tail of a type with
   `β_j R > 1`: `P(w ≥ G_j^n w_{j0}) = (1-p_j)^n = (G_j^n w_{j0}/w_{j0})^{-α_j}` with
-  `α_j = -γ_j log(1-p_j)/log(β_j R) > 1` (eq. (zeta)).
+  `α_j = -γ_j log(1-p_j)/log(β_j R) > 1` (eq. (19)).
 -/
 
 open Filter Topology Real Set Finset
@@ -64,11 +64,11 @@ noncomputable def w0 (j : ι) (R : ℝ) : ℝ := P.Rt j R / (P.Rt j R - 1) * P.y
 /-- Average wealth `W_j = p_j w_{j0}/(1 - (1-p_j)G_j)`. -/
 noncomputable def W (j : ι) (R : ℝ) : ℝ := P.p j * P.w0 j R / (1 - (1 - P.p j) * P.G j R)
 
-/-- The summand of eq. (clear). -/
+/-- The summand of eq. (A.18). -/
 noncomputable def term (j : ι) (R : ℝ) : ℝ :=
   P.share j * (R * P.y j * (P.G j R - 1) / ((P.Rt j R - 1) * (1 - (1 - P.p j) * P.G j R)))
 
-/-- Excess demand for the risk-free asset, the right-hand side of eq. (clear). -/
+/-- Excess demand for the risk-free asset, the right-hand side of eq. (A.18). -/
 noncomputable def f [Fintype ι] (R : ℝ) : ℝ := ∑ j, P.term j R
 
 /-- Upper bound of type `j`: `[β_j(1-p_j)^{γ_j}]⁻¹`. -/
@@ -157,7 +157,7 @@ theorem valid_of_mem_Ico [Nonempty ι] {R : ℝ} (h1 : 1 ≤ R) (h2 : R < P.Rbar
 /-! ### Wealth accounting -/
 
 omit [Fintype ι] in
-/-- **Eq. (wj0).** `Σ_t R̃^{-t} y = R̃ y/(R̃ - 1)` when `R̃ > 1`. -/
+/-- **Eq. (A.16).** `Σ_t R̃^{-t} y = R̃ y/(R̃ - 1)` when `R̃ > 1`. -/
 theorem w0_eq_tsum (j : ι) {R : ℝ} (h : 1 - P.p j < R) :
     ∑' t : ℕ, (P.Rt j R)⁻¹ ^ t * P.y j = P.w0 j R := by
   have hpos := Rt_sub_one_pos (P := P) j h
@@ -180,7 +180,7 @@ theorem meanW_eq_tsum (j : ι) {R : ℝ} (hR : 0 < R) (h : (1 - P.p j) * P.G j R
   ring
 
 omit [Fintype ι] in
-/-- **Eq. (clear).** `W_j - w_{j0} = R y_j (G_j - 1)/((R̃_j - 1)(1 - (1-p_j)G_j))`. -/
+/-- **Eq. (A.18).** `W_j - w_{j0} = R y_j (G_j - 1)/((R̃_j - 1)(1 - (1-p_j)G_j))`. -/
 theorem excess_eq (j : ι) {R : ℝ} (h1 : 1 - P.p j < R) (h2 : (1 - P.p j) * P.G j R < 1) :
     P.share j * (P.W j R - P.w0 j R) = P.term j R := by
   have hq := one_sub_p_pos (P := P) j
@@ -194,7 +194,7 @@ theorem excess_eq (j : ι) {R : ℝ} (h1 : 1 - P.p j < R) (h2 : (1 - P.p j) * P.
   field_simp
   ring
 
-/-- Market clearing in the form of eq. (clear): `Σ_j π_j (W_j - w_{j0}) = f(R)`. -/
+/-- Market clearing in the form of eq. (A.18): `Σ_j π_j (W_j - w_{j0}) = f(R)`. -/
 theorem clearing_eq {R : ℝ} (hR : P.Valid R) :
     ∑ j, P.share j * (P.W j R - P.w0 j R) = P.f R :=
   Finset.sum_congr rfl fun j _ => excess_eq j (hR.2 j).1 (hR.2 j).2
@@ -239,9 +239,9 @@ lemma term_nonneg {j : ι} {R : ℝ} (hR : P.Valid R) (h : 1 ≤ P.β j * R) : 0
   · exact (term_pos hR h).le
   · exact ((term_eq_zero_iff hR).2 h.symm).ge
 
-/-! ### Theorem `thm:Pareto` (ii) and the first claim of (i) -/
+/-! ### Theorem 9(2) and the first claim of (1) -/
 
-/-- **Theorem `thm:Pareto` (ii).** If all discount factors are equal to `b`, every valid
+/-- **Theorem 9(2).** If all discount factors are equal to `b`, every valid
 equilibrium rate is `R = 1/b`, and then `G_j = 1`: individual wealth is constant. -/
 theorem equal_discount [Nonempty ι] {b : ℝ} (hb : ∀ j, P.β j = b) {R : ℝ} (hR : P.Valid R)
     (hf : P.f R = 0) : R = 1 / b ∧ ∀ j, P.G j R = 1 := by
@@ -259,7 +259,7 @@ theorem equal_discount [Nonempty ι] {b : ℝ} (hb : ∀ j, P.β j = b) {R : ℝ
   refine ⟨by field_simp; linarith, fun j => ?_⟩
   rw [G, hb, hbR, one_rpow]
 
-/-- **Theorem `thm:Pareto` (i), first claim.** If the discount factors are not all equal, then at
+/-- **Theorem 9(1), first claim.** If the discount factors are not all equal, then at
 every valid equilibrium rate some type has `β_j R > 1` (and some type has `β_k R < 1`). -/
 theorem distinct_discount {j₁ j₂ : ι} (hne : P.β j₁ ≠ P.β j₂) {R : ℝ} (hR : P.Valid R)
     (hf : P.f R = 0) : (∃ j, 1 < P.β j * R) ∧ (∃ k, P.β k * R < 1) := by
@@ -387,7 +387,7 @@ theorem f_tendsto_atTop [Nonempty ι] : Tendsto P.f (𝓝[<] P.Rbar) atTop := by
   rw [Params.f]
   exact Finset.add_sum_erase Finset.univ (fun j => P.term j R) (Finset.mem_univ j₀)
 
-/-- **Theorem `thm:Pareto`, existence.** A stationary equilibrium exists: there is
+/-- **Theorem 9, existence.** A stationary equilibrium exists: there is
 `R ∈ (1, R̄)` with `f(R) = 0`. -/
 theorem exists_equilibrium [Nonempty ι] : ∃ R, 1 < R ∧ R < P.Rbar ∧ P.f R = 0 := by
   have hRb1 := one_lt_Rbar (P := P)
@@ -452,7 +452,7 @@ theorem pareto_on_grid {p G w₀ : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hG : 1 < G)
 
 omit [Fintype ι] in
 /-- The Pareto exponent in the paper's form: with `G = (βR)^{1/γ}`,
-`-log(1-p)/log G = -γ log(1-p)/log(βR)` (eq. (zeta)). -/
+`-log(1-p)/log G = -γ log(1-p)/log(βR)` (eq. (19)). -/
 theorem alpha_eq (j : ι) {R : ℝ} (hR : 0 < R) (h : 1 < P.β j * R) :
     -log (1 - P.p j) / log (P.G j R) = -P.γ j * log (1 - P.p j) / log (P.β j * R) := by
   have hγ := P.hγ j
@@ -460,7 +460,7 @@ theorem alpha_eq (j : ι) {R : ℝ} (hR : 0 < R) (h : 1 < P.β j * R) :
   rw [G, log_rpow (mul_pos (P.hβ0 j) hR)]
   field_simp
 
-/-- **Eq. (zeta).** For a type with `β_j R > 1` in a valid equilibrium, `α_j > 1`. -/
+/-- **Eq. (19).** For a type with `β_j R > 1` in a valid equilibrium, `α_j > 1`. -/
 theorem one_lt_alpha (j : ι) {R : ℝ} (hR : P.Valid R) (h : 1 < P.β j * R) :
     1 < -log (1 - P.p j) / log (P.G j R) := by
   have hq := one_sub_p_pos (P := P) j

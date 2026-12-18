@@ -1,7 +1,7 @@
 import WealthImpossibility.Corrigendum
 
 /-!
-# Theorem `thm:impossible`: the impatience condition `βR ≤ 1`
+# Theorem 8: the impatience condition `βR ≤ 1`
 
 The proof in Appendix A.3 has two parts.
 
@@ -11,11 +11,11 @@ The proof in Appendix A.3 has two parts.
    convergence theorem). If `βR > 1`, then `u'(c_t) = (βR)^{-t} M_t → 0` and `c_t → ∞` almost
    surely (`consumption_tendsto_atTop`). In a model whose wealth distribution has a finite mean,
    consumption cannot diverge, so `βR ≤ 1` (`impatience`).
-2. If `R ≠ 1/β`, then `βR < 1`, and Proposition `prop:IF` applies. With Assumption `asmp:CW`,
+2. If `R ≠ 1/β`, then `βR < 1`, and Proposition 6 applies. With Assumption 4,
    Chamberlain and Wilson (2000, Theorem 4) give `c_t → ∞` also when `βR = 1`; we take that
    theorem as a hypothesis (`impatience_strict`).
 
-`impossible_light` and `impossible_heavy` combine part 1 with Proposition `prop:IF`:
+`impossible_light` and `impossible_heavy` combine part 1 with Proposition 6:
 for `R < 1` with `ρ = R`, and for `R ≥ 1` with Proposition 5' and `ρ = (βR)^{1/γ}`.
 
 **Modeling choices.** The general-equilibrium step ("aggregate consumption would diverge, which
@@ -99,7 +99,7 @@ theorem consumption_tendsto_atTop {up : ℝ → ℝ} {c : ℕ → Ω → ℝ} {�
   · filter_upwards [hup0.eventually (gt_mem_nhds (hup K hK))] with t ht
     exact ((hanti.lt_iff_gt (hc t ω) hK).1 ht).le
 
-/-- **Impatience, `βR ≤ 1`** (first step of the proof of `thm:impossible`). If consumption
+/-- **Impatience, `βR ≤ 1`** (first step of the proof of Theorem 8). If consumption
 satisfies the Euler inequality `u'(c_t) ≥ βR E_t[u'(c_{t+1})]` and does not diverge almost
 surely, then `βR ≤ 1`. -/
 theorem impatience [IsFiniteMeasure μ] {up : ℝ → ℝ} {c : ℕ → Ω → ℝ} {κ : ℝ} (hκ : 0 ≤ κ)
@@ -116,7 +116,7 @@ theorem impatience [IsFiniteMeasure μ] {up : ℝ → ℝ} {c : ℕ → Ω → �
   exact hbdd (consumption_tendsto_atTop hκ1 hup hanti hc hconv)
 
 /-- `βR < 1` when `R ≠ 1/β`, or when consumption diverges at `βR = 1` (Chamberlain and Wilson
-2000, Theorem 4, under Assumption `asmp:CW`, taken as the hypothesis `hCW`). -/
+2000, Theorem 4, under Assumption 4, taken as the hypothesis `hCW`). -/
 theorem impatience_strict [IsFiniteMeasure μ] {up : ℝ → ℝ} {c : ℕ → Ω → ℝ} {κ : ℝ}
     (hκ : 0 ≤ κ) (hup : ∀ x, 0 < x → 0 < up x) (hanti : StrictAntiOn up (Ioi 0))
     (hc : ∀ t ω, 0 < c t ω) (hadapt : StronglyAdapted ℱ fun t ω => up (c t ω))
@@ -145,7 +145,7 @@ lemma fixedPoint_zero (hfix : Mdl.K c = c) (z : Z) : c 0 z = 0 := by
   rw [K_of_nonpos c z le_rfl] at this
   exact this.symm
 
-/-- **The AR(1) upper bound (eq. (accumulate)) along the optimal path.** If `βR < 1` and
+/-- **The AR(1) upper bound (eq. (1)) along the optimal path.** If `βR < 1` and
 Assumption 3' holds, wealth `A_{t+1} = R(A_t - c(A_t, z_t)) + Y_{t+1}` under the optimal policy
 satisfies `A_{t+1} ≤ ρ A_t + Y_{t+1}` for some `ρ ∈ [0, 1)`: `ρ = R` if `R < 1`, and
 `ρ = (βR)^{1/γ}` if `R ≥ 1`. -/
@@ -171,7 +171,7 @@ theorem exists_ar1 {upd : ℝ → ℝ} (hder : ∀ x, 0 < x → HasDerivAt Mdl.u
     · exact hm _ _ ha
     · rw [← ha, mul_zero, fixedPoint_zero hfix]
 
-/-- **Theorem `thm:impossible` (1).** In the corrected setting (Assumptions 1, 2', 3') with
+/-- **Theorem 8(1).** In the corrected setting (Assumptions 1, 2', 3') with
 `βR < 1` (given by `impatience_strict`), if income is uniformly light-tailed, so is wealth. -/
 theorem impossible_light [IsProbabilityMeasure μ] {upd : ℝ → ℝ}
     (hder : ∀ x, 0 < x → HasDerivAt Mdl.up (upd x) x) {γ : ℝ}
@@ -187,7 +187,7 @@ theorem impossible_light [IsProbabilityMeasure μ] {upd : ℝ → ℝ}
   obtain ⟨ρ, hρ0, hρ1, hrec⟩ := exists_ar1 hder hγ0 hγ hβR hc hfix hA hbudget
   exact ⟨ρ, hρ0, hρ1, prop_IF_light hAm hYm hρ0 hρ1 hA0 hA hrec hY⟩
 
-/-- **Theorem `thm:impossible` (2).** In the same setting, if `sup_t E[y_t] < ∞`, the polynomial
+/-- **Theorem 8(2).** In the same setting, if `sup_t E[y_t] < ∞`, the polynomial
 decay rate of wealth is at least that of income: `α' ≥ α`. -/
 theorem impossible_heavy [IsProbabilityMeasure μ] {upd : ℝ → ℝ}
     (hder : ∀ x, 0 < x → HasDerivAt Mdl.up (upd x) x) {γ : ℝ}

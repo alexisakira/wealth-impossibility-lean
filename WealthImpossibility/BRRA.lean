@@ -1,12 +1,12 @@
 import Mathlib
 
 /-!
-# Bounded relative risk aversion (Lemma `lem:BRRA`, and the scaling bound used in Prop. 5')
+# Bounded relative risk aversion (Lemma 11, and the scaling bound used in Prop. 5')
 
 Marginal utility `u' = up` is positive and strictly decreasing on `(0, ∞)`, with derivative
 `u'' = upd` there. The local relative risk aversion is `γ(x) = -x u''(x)/u'(x)` (eq. (RRA)).
 
-The key identity of the paper, eq. (logalpha),
+The key identity of the paper, eq. (A.7),
 `log u'(x) - log u'(y) = ∫_1^{y/x} γ(xs)/s ds`, is used only through the inequalities it implies.
 We obtain these from the monotonicity of `s ↦ log u'(s) + M log s`, whose derivative is
 `(M - γ(s))/s`.
@@ -14,12 +14,12 @@ We obtain these from the monotonicity of `s ↦ log u'(s) + M log s`, whose deri
 * `up_le_rpow_mul`: if `γ ≤ γ̄` on `(0, ∞)` (Assumption 3' of the corrigendum), then
   `u'(λx) ≤ λ^{-γ̄} u'(x)` for `λ ∈ (0, 1]`. This is the step "the proof of Lemma 11 in ST
   implies `y/x ≥ κ^{-1/γ}`" in the proof of Proposition 5'.
-* `ConsRatio`: condition (consratio), `liminf_{x→∞} (u')⁻¹(κ u'(x))/x > 1` for every
+* `ConsRatio`: condition (A.6), `liminf_{x→∞} (u')⁻¹(κ u'(x))/x > 1` for every
   `κ ∈ (0, 1)`, stated without the inverse function: there are `c > 1` and `x̄` such that
   `y/x ≥ c` whenever `x ≥ x̄`, `y > 0` and `u'(y) = κ u'(x)`.
-* `consRatio_of_limsup_lt_top`: Lemma `lem:BRRA` (1).
+* `consRatio_of_limsup_lt_top`: Lemma 11(1).
 * `ratio_lt_of_tendsto_top`, `exists_preimage`, `not_consRatio_of_tendsto_top`:
-  Lemma `lem:BRRA` (2) (this direction also uses `u'(∞) = 0`).
+  Lemma 11(2) (this direction also uses `u'(∞) = 0`).
 -/
 
 open Real Set Filter Topology
@@ -93,13 +93,13 @@ theorem up_le_rpow_mul (hup : ∀ x, 0 < x → 0 < up x)
     _ ≤ exp (log (up x) + log l * (-γ)) := exp_le_exp.2 hlog
     _ = l ^ (-γ) * up x := by rw [exp_add, exp_log (hup x hx), rpow_def_of_pos hl0, mul_comm]
 
-/-- Condition (consratio): for every `κ ∈ (0, 1)`,
+/-- Condition (A.6): for every `κ ∈ (0, 1)`,
 `liminf_{x→∞} (u')⁻¹(κ u'(x))/x > 1`. -/
 def ConsRatio (up : ℝ → ℝ) : Prop :=
   ∀ κ, 0 < κ → κ < 1 → ∃ c > 1, ∃ x₀, ∀ x ≥ x₀, ∀ y > 0, up y = κ * up x → c ≤ y / x
 
-/-- **Lemma `lem:BRRA` (1), quantitative form.** If `γ ≤ M` on `[x₀, ∞)` with `M > 0`, then
-`y/x ≥ κ^{-1/M}` whenever `x ≥ x₀`, `y > 0` and `u'(y) = κ u'(x)` (eq. (liminf1)). -/
+/-- **Lemma 11(1), quantitative form.** If `γ ≤ M` on `[x₀, ∞)` with `M > 0`, then
+`y/x ≥ κ^{-1/M}` whenever `x ≥ x₀`, `y > 0` and `u'(y) = κ u'(x)` (eq. (A.8)). -/
 theorem ratio_ge (hup : ∀ x, 0 < x → 0 < up x) (hanti : StrictAntiOn up (Ioi 0))
     (hder : ∀ x, 0 < x → HasDerivAt up (upd x) x)
     {M x₀ : ℝ} (hM : 0 < M) (hx₀ : 0 < x₀) (hγ : ∀ x, x₀ ≤ x → -x * upd x / up x ≤ M)
@@ -120,8 +120,8 @@ theorem ratio_ge (hup : ∀ x, 0 < x → 0 < up x) (hanti : StrictAntiOn up (Ioi
     _ ≤ exp (log (y / x)) := exp_le_exp.2 hlog
     _ = y / x := exp_log (div_pos hy hx0)
 
-/-- **Lemma `lem:BRRA` (1).** If `limsup_{x→∞} γ(x) < ∞` (that is, `γ ≤ M` on some `[x₀, ∞)`),
-condition (consratio) holds. -/
+/-- **Lemma 11(1).** If `limsup_{x→∞} γ(x) < ∞` (that is, `γ ≤ M` on some `[x₀, ∞)`),
+condition (A.6) holds. -/
 theorem consRatio_of_limsup_lt_top (hup : ∀ x, 0 < x → 0 < up x)
     (hanti : StrictAntiOn up (Ioi 0)) (hder : ∀ x, 0 < x → HasDerivAt up (upd x) x)
     (hγ : ∃ M x₀, 0 < x₀ ∧ ∀ x, x₀ ≤ x → -x * upd x / up x ≤ M) : ConsRatio up := by
@@ -134,7 +134,7 @@ theorem consRatio_of_limsup_lt_top (hup : ∀ x, 0 < x → 0 < up x)
     hx hy hxy⟩
   exact one_lt_rpow_of_pos_of_lt_one_of_neg hκ0 hκ1 (div_neg_of_neg_of_pos (by norm_num) hM')
 
-/-- **Lemma `lem:BRRA` (2), quantitative form.** If `γ(x) → ∞`, then for every `κ ∈ (0, 1)` and
+/-- **Lemma 11(2), quantitative form.** If `γ(x) → ∞`, then for every `κ ∈ (0, 1)` and
 `c > 1`, eventually `y/x < c` whenever `u'(y) = κ u'(x)`. -/
 theorem ratio_lt_of_tendsto_top (hup : ∀ x, 0 < x → 0 < up x)
     (hanti : StrictAntiOn up (Ioi 0)) (hder : ∀ x, 0 < x → HasDerivAt up (upd x) x)
@@ -179,7 +179,7 @@ theorem exists_preimage (hup : ∀ x, 0 < x → 0 < up x) (hcont : ContinuousOn 
     ⟨hb.le, by nlinarith⟩
   exact ⟨y, lt_of_lt_of_le hx hy.1, hyeq⟩
 
-/-- **Lemma `lem:BRRA` (2).** If `γ(x) → ∞` (and `u'(∞) = 0`), condition (consratio) fails. -/
+/-- **Lemma 11(2).** If `γ(x) → ∞` (and `u'(∞) = 0`), condition (A.6) fails. -/
 theorem not_consRatio_of_tendsto_top (hup : ∀ x, 0 < x → 0 < up x)
     (hanti : StrictAntiOn up (Ioi 0)) (hcont : ContinuousOn up (Ioi 0))
     (htop : Tendsto up atTop (𝓝 0)) (hder : ∀ x, 0 < x → HasDerivAt up (upd x) x)
